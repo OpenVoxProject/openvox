@@ -21,6 +21,11 @@ module Puppet
       end
       module_function :solaris?
 
+      def linux?
+        RbConfig::CONFIG['host_os'].include?('linux')
+      end
+      module_function :linux?
+
       def default_paths
         return [] if windows?
 
