@@ -26,7 +26,7 @@ function setup_puppet(){
     if [ -n "${PUPPET_MASTER_HOSTNAME}" ] ; then
       /opt/puppetlabs/bin/puppet config set server "${PUPPET_MASTER_HOSTNAME}"
     else
-      echo "No value to set for Puppet Master (server)...skipping. This is default on first time command line installs."
+      echo "No value to set for OpenVox server (server)...skipping. This is default on first time command line installs."
     fi
     if [ -n "${PUPPET_AGENT_CERTNAME}" ] ; then
       /opt/puppetlabs/bin/puppet config set certname "${PUPPET_AGENT_CERTNAME}"
