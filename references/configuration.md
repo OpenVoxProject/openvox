@@ -1,6 +1,6 @@
 ---
 layout: default
-built_from_commit: a04cc7944b0a1d5ac7a7d25f1183e67e3ab826e0
+built_from_commit: 2734c67bf2bc0232173ab621d220c427888bafcc
 title: Configuration Reference
 toc: columns
 canonical: "/openvox/latest/configuration.html"
@@ -8,7 +8,7 @@ canonical: "/openvox/latest/configuration.html"
 
 # Configuration Reference
 
-> **NOTE:** This page was generated from the OpenVox source code on 2026-08-05 21:48:42 +0200
+> **NOTE:** This page was generated from the OpenVox source code on 2026-12-02 13:16:16 +0000
 
 
 
@@ -1598,7 +1598,7 @@ as the fallback logging destination.
 For control over logging destinations, see the `--logdest` command line
 option in the manual pages for puppet server, puppet agent, and puppet
 apply. You can see man pages by running `puppet <SUBCOMMAND> --help`,
-or read them online at https://docs.openvoxproject.org/openvox/latest/man/.
+or read them online at https://docs.openvoxproject.org/openvox/latest/man/overview.html.
 
 - *Default*: `$logdir/puppetd.log`
 
