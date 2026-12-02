@@ -41,8 +41,8 @@ Puppet::Face.define(:config, '0.0.1') do
     description <<-'EOT'
       Prints the value of a single setting or a list of settings.
 
-      This action is a replacement interface to the information available with
-      `puppet <subcommand> --configprint`.
+      This action is a replacement interface to the information previously
+      available with `puppet <subcommand> --configprint`.
     EOT
     notes <<-'EOT'
       By default, this action reads the general configuration in the 'main'
