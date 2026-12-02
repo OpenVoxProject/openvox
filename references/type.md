@@ -1,6 +1,6 @@
 ---
 layout: default
-built_from_commit: a04cc7944b0a1d5ac7a7d25f1183e67e3ab826e0
+built_from_commit: 2734c67bf2bc0232173ab621d220c427888bafcc
 title: Resource Type Reference (Single-Page)
 canonical: "/openvox/latest/type.html"
 toc_levels: 2
@@ -9,7 +9,7 @@ toc: columns
 
 # Resource Type Reference (Single-Page)
 
-> **NOTE:** This page was generated from the OpenVox source code on 2026-08-05 21:49:18 +0200
+> **NOTE:** This page was generated from the OpenVox source code on 2026-12-02 13:16:57 +0000
 
 
 
@@ -21,7 +21,7 @@ This is the documentation for OpenVox's built-in resource types and providers. A
 
 You can find and install modules by browsing the
 [Puppet Forge](https://forge.puppet.com). See each module's documentation for
-information on how to use its custom resource types. For more information about creating custom types, see [Custom resources](https://docs.openvoxproject.org/openvox/latest/custom_resources.html).
+information on how to use its custom resource types. For more information about creating custom types, see [Custom resources](https://docs.openvoxproject.org/openvox/latest/custom_types.html).
 
 > As of Puppet 6.0, some resource types were removed from Puppet and repackaged as individual modules. These supported type modules are still included in the `openvox-agent` package, so you don't have to download them from the Forge. See the complete list of affected types in the [supported type modules](#supported-type-modules-in-the-openvox-agent-package) section.
 
@@ -767,7 +767,7 @@ path to another file as the ensure value, it is equivalent to specifying
 
 However, we recommend using `link` and `target` explicitly, since this
 behavior can be harder to read and is
-[deprecated](https://docs.puppet.com/puppet/4.3/deprecated_language.html)
+deprecated
 as of Puppet 4.3.0.
 
 Valid values are `absent` (also called `false`), `file`, `present`, `directory`, `link`. Values can match `/./`.
