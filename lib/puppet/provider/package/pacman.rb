@@ -18,8 +18,8 @@ Puppet::Type.type(:package).provide :pacman, :parent => Puppet::Provider::Packag
   # Yaourt is a common AUR helper which, if installed, we can use to query the AUR
   commands :yaourt => "/usr/bin/yaourt" if yaourt?
 
-  confine     'os.name' => [:archlinux, :manjarolinux, :artix]
-  defaultfor  'os.name' => [:archlinux, :manjarolinux, :artix]
+  confine     'os.family' => [:archlinux, :artix] # artix can be removed in OV/OF 10
+  defaultfor  'os.family' => [:archlinux, :artix] # https://github.com/OpenVoxProject/openfact/pull/277
   has_feature :install_options
   has_feature :uninstall_options
   has_feature :upgradeable
