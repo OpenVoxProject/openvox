@@ -18,6 +18,20 @@ describe Puppet::Type.type(:package).provider(:pacman) do
     allow(described_class).to receive(:yaourt?).and_return(false)
   end
 
+  describe "on Omarchy" do
+    before do
+      allow(Facter).to receive(:value).with('os.name').and_return('Omarchy')
+    end
+
+    it "should be a suitable provider" do
+      expect(described_class).to be_suitable
+    end
+
+    it "should be the default provider" do
+      expect(described_class).to be_default
+    end
+  end
+
   describe "when installing" do
     before do
       allow(provider).to receive(:query).and_return({
