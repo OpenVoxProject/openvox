@@ -193,8 +193,13 @@ module Puppet::Test
       Puppet.lookup(:environments).clear_all
 
       # Restore the load_path late, to avoid messing with stubs from the test.
-      $LOAD_PATH.clear
-      $old_load_path.each { |x| $LOAD_PATH << x }
+      # Leave it alone when the test did not change it: any change to
+      # $LOAD_PATH makes Ruby expand every entry again on the next require,
+      # which is slow on Windows.
+      unless $LOAD_PATH == $old_load_path
+        $LOAD_PATH.clear
+        $old_load_path.each { |x| $LOAD_PATH << x }
+      end
 
       Puppet.rollback_context(ROLLBACK_MARK)
     end
