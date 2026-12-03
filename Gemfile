@@ -85,9 +85,14 @@ end
 
 group(:documentation, optional: true) do
   gem 'gettext-setup', '~> 1.0', require: false, platforms: [:ruby]
+  gem 'pandoc-ruby', require: false, platforms: [:ruby]
+end
+
+# `rake gen_manpages` needs these. They are in the release group as well
+# because `rake release:prepare` regenerates the man pages.
+group(:documentation, :release, optional: true) do
   gem 'ronn-ng', '~> 0.10.1', require: false, platforms: [:ruby]
   gem 'openvox-strings', require: false, platforms: [:ruby]
-  gem 'pandoc-ruby', require: false, platforms: [:ruby]
 end
 
 # exlude the windows platform, faraday doesn't install properly on it
