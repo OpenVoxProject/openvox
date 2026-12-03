@@ -186,8 +186,14 @@ RSpec.configure do |config|
   config.after :each do
     Puppet::Test::TestHelper.after_each_test()
 
+    # The cleanup below needs the real Dir.entries, and a test may have stubbed
+    # it. Only undo the stub when there is one: a stubbed method has a Ruby
+    # source location and the built-in one has none. Stubbing it after every
+    # example makes rspec-mocks restore the method each time, which gets
+    # slower with every example on JRuby.
+    allow(Dir).to receive(:entries).and_call_original if Dir.method(:entries).source_location
+
     # TODO: would like to move this into puppetlabs_spec_helper, but there are namespace issues at the moment.
-    allow(Dir).to receive(:entries).and_call_original
     PuppetSpec::Files.cleanup
 
     # TODO: this should be abstracted in the future--see comments above the '@logs' block in the
