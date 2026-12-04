@@ -1,6 +1,6 @@
 .\" generated with Ronn-NG/v0.10.1
 .\" http://github.com/apjanke/ronn-ng/tree/0.10.1
-.TH "PUPPET\-NODE" "8" "January 2025" "Vox Pupuli" "OpenVox manual"
+.TH "PUPPET\-NODE" "8" "December 2026" "Vox Pupuli" "OpenVox manual"
 .SH "NAME"
 \fBpuppet\-node\fR \- View and manage node definitions\.
 .SH "SYNOPSIS"
@@ -48,32 +48,6 @@ Cleans up the following information a puppet master knows about a node:
 .IP
 NOTE: this action now cleans up certs via Puppet Server's CA API\. A running server is required for certs to be cleaned\.
 .TP
-\fBdecrypt\fR \- Decrypt a value using the agent's own certificate
-\fBSYNOPSIS\fR
-.IP
-puppet node decrypt [\-\-terminus _TERMINUS] [\-d DATA | \-\-data DATA] [\-e VARIABLE | \-\-env VARIABLE]
-.IP
-\fBDESCRIPTION\fR
-.IP
-Decrypt a value using the agent's own certificate\. You have three ways to pass data for decryption\. You can pass it directly on the command line (if your kernel allows command strings that long), you can set it in an environment variable and pass the name of the variable, or you can pipe it using STDIN\.
-.IP
-\fBOPTIONS\fR \fI\-d DATA\fR | \fI\-\-data DATA\fR \- An string of data to decrypt
-.IP
-\fI\-e VARIABLE\fR | \fI\-\-env VARIABLE\fR \- An environment variable containing data to decrypt
-.TP
-\fBencrypt\fR \- Encrypt a value using a specified agent's certificate
-\fBSYNOPSIS\fR
-.IP
-puppet node encrypt [\-\-terminus _TERMINUS] [\-t CERTNAME | \-\-target CERTNAME] \fIstring\fR
-.IP
-\fBDESCRIPTION\fR
-.IP
-Encrypt a value using a specified agent's certificate useful for pasting into a manifest for a node_encrypted_file resource type, or for a data value for a datacat fragment\.
-.IP
-This will only run properly on a CA node with access to each node's signed public certificate\.
-.IP
-\fBOPTIONS\fR \fI\-t CERTNAME\fR | \fI\-\-target CERTNAME\fR \- Which agent to encrypt for
-.TP
 \fBfind\fR \- Retrieve a node object\.
 \fBSYNOPSIS\fR
 .IP
@@ -98,14 +72,6 @@ puppet node info [\-\-terminus _TERMINUS]
 .IP
 Prints the default terminus class for this subcommand\. Note that different run modes may have different default termini; when in doubt, specify the run mode with the '\-\-run_mode' option\.
 .SH "EXAMPLES"
-\fBdecrypt\fR
-.P
-$ puppet node decrypt \-\-data \fIencrypted blob of data\fR $ puppet node decrypt \-\-env \fIenvironment variable containing blob of encrypted data\fR $ echo \fIencrypted blob of data\fR | puppet node decrypt $ cat /file/with/encrypted/blob\.txt | puppet node decrypt
-.P
-\fBencrypt\fR
-.P
-$ puppet node encrypt \-\-certname testhost\.example\.com "some text to encrypt"
-.P
 \fBfind\fR
 .P
 Retrieve an "empty" (no classes, no ENC\-imposed parameters, and an environment of "production") node:

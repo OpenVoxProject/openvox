@@ -1,6 +1,6 @@
 .\" generated with Ronn-NG/v0.10.1
 .\" http://github.com/apjanke/ronn-ng/tree/0.10.1
-.TH "PUPPETCONF" "5" "January 2025" "Vox Pupuli" "OpenVox manual"
+.TH "PUPPETCONF" "5" "December 2026" "Vox Pupuli" "OpenVox manual"
 .SH "Configuration settings"
 .IP "\(bu" 4
 Each of these settings can be specified in \fBpuppet\.conf\fR or on the command line\.
@@ -1122,7 +1122,7 @@ Where the serial number for certificates is stored\.
 \fIDefault\fR: \fB$cadir/serial\fR
 .IP "" 0
 .SS "server"
-The primary Puppet server to which the Puppet agent should connect\.
+The primary Puppet server to which the Puppet agent should connect\. This setting is ignored when \fBserver_list\fR is specified\.
 .IP "\(bu" 4
 \fIDefault\fR: \fBpuppet\fR
 .IP "" 0
@@ -1132,7 +1132,7 @@ The directory in which serialized data is stored, usually in a subdirectory\.
 \fIDefault\fR: \fB$vardir/server_data\fR
 .IP "" 0
 .SS "server_list"
-The list of primary Puppet servers to which the Puppet agent should connect, in the order that they will be tried\. Each value should be a fully qualified domain name, followed by an optional ':' and port number\. If a port is omitted, Puppet uses masterport for that host\.
+The list of primary Puppet servers to which the Puppet agent should connect, in the order that they will be tried\. Each value should be a fully qualified domain name, followed by an optional ':' and port number\. If a port is omitted, Puppet uses masterport for that host\. This setting takes precedence over \fBserver\fR\.
 .IP "\(bu" 4
 \fIDefault\fR: \fB[]\fR
 .IP "" 0
@@ -1286,7 +1286,7 @@ Whether to print a transaction summary\.
 \fIDefault\fR: \fBfalse\fR
 .IP "" 0
 .SS "supported_checksum_types"
-Checksum types supported by this agent for use in file resources of a static catalog\. Values must be comma\-separated\. Valid types are sha256, sha256lite, sha384, sha512, sha224, sha1, sha1lite, md5, md5lite, mtime, ctime\. Default is sha256, sha384, sha512, sha224, md5\.
+Checksum types supported by this agent for use in file resources of a static catalog\. Values must be comma\-separated\. Valid types are sha256, sha256lite, sha384, sha512, sha224, sha1, sha1lite, md5, md5lite, mtime, ctime, etag\. Default is sha256, sha384, sha512, sha224, md5\.
 .IP "\(bu" 4
 \fIDefault\fR: \fB["sha256", "sha384", "sha512", "sha224", "md5"]\fR
 .IP "" 0
