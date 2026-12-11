@@ -165,12 +165,18 @@ shared_examples "RHEL package provider" do |provider_class, provider_name|
         provider.install
       end
 
-      it 'moves architecture to end of version' do
-        version = '1.2.3'
-        arch_resource[:ensure] = version
-        expect(Puppet::Util::Execution).to receive(:execute).with(["/usr/bin/#{provider_name}", '-y', :install, "#{name}-#{version}.#{arch}"])
-        allow(arch_provider).to receive(:query).and_return(:ensure => version)
-        arch_provider.install
+      %w[x86_64 aarch64 ppc64 ppc64le riscv64 s390x].each do |package_arch|
+        context "when the package name ends in .#{package_arch}" do
+          let(:arch) { package_arch }
+
+          it 'moves architecture to end of version' do
+            version = '1.2.3'
+            arch_resource[:ensure] = version
+            expect(Puppet::Util::Execution).to receive(:execute).with(["/usr/bin/#{provider_name}", '-y', :install, "#{name}-#{version}.#{arch}"])
+            allow(arch_provider).to receive(:query).and_return(:ensure => version)
+            arch_provider.install
+          end
+        end
       end
 
       it "does not move '-noarch' to the end of version" do
