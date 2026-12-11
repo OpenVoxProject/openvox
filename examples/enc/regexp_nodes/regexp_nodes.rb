@@ -2,7 +2,7 @@
 
 # = Synopsis
 # This is an external node classifier script, after
-# https://docs.openvoxproject.org/openvox/latest/lang_write_functions_in_puppet.html
+# https://docs.openvoxproject.org/openvox/latest/nodes_external.html
 #
 # = Usage
 # regexp_nodes.rb <host>
