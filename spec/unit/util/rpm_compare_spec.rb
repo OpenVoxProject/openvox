@@ -177,6 +177,24 @@ describe Puppet::Util::RpmCompare do
       version = RpmTest.rpm_parse_evr('3.0.12-1.el5.centos.noarch')
       expect(version[:arch]).to eq('noarch')
     end
+
+    # An architecture whose name starts with another one (ppc64le, ppc64 and
+    # ppc; s390x and s390) has to be recognized as a whole.
+    %w[x86_64 aarch64 ppc ppc64 ppc64le riscv64 s390 s390x].each do |arch|
+      it "parses .#{arch} and removes it from the release" do
+        version = RpmTest.rpm_parse_evr("1.7.0-15.el8.#{arch}")
+        expect([version[:version], version[:release], version[:arch]]).to \
+          eq(['1.7.0', '15.el8', arch])
+      end
+    end
+  end
+
+  describe 'ARCH_REGEX' do
+    Puppet::Util::RpmCompare::ARCH_LIST.each do |arch|
+      it "matches all of .#{arch}" do
+        expect(".#{arch}"[Puppet::Util::RpmCompare::ARCH_REGEX]).to eq(".#{arch}")
+      end
+    end
   end
 
   describe '.compare_values' do

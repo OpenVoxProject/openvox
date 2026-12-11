@@ -3,11 +3,14 @@
 require 'English'
 module Puppet::Util::RpmCompare
   ARCH_LIST = %w[
-    noarch i386 i686 ppc ppc64 armv3l armv4b armv4l armv4tl armv5tel
+    noarch i386 i686 ppc ppc64 ppc64le armv3l armv4b armv4l armv4tl armv5tel
     armv5tejl armv6l armv7l m68kmint s390 s390x ia64 x86_64 sh3 sh4
+    aarch64 riscv64
   ].freeze
 
-  ARCH_REGEX = Regexp.new(ARCH_LIST.map { |arch| "\\.#{arch}" }.join('|'))
+  # Longest names first: a regex takes the first alternative that matches, so
+  # "ppc" ahead of "ppc64le" would match only the first part of ".ppc64le".
+  ARCH_REGEX = Regexp.new(ARCH_LIST.sort_by { |arch| -arch.length }.map { |arch| "\\.#{arch}" }.join('|'))
 
   # This is an attempt at implementing RPM's
   # lib/rpmvercmp.c rpmvercmp(a, b) in Ruby.
