@@ -44,6 +44,15 @@ OUTPUT
     expect(@provider.rcvar).to eq(['# ntpd', 'ntpd=YES'])
   end
 
+  it "should correctly parse rcvar for services without rcvar" do
+    allow(@provider).to receive(:execute).and_return(<<OUTPUT)
+# netoptions : Network options setup
+#
+
+OUTPUT
+    expect(@provider.rcvar).to eq(['# netoptions : Network options setup'])
+  end
+
   it 'should parse service names with a description' do
     allow(@provider).to receive(:execute).and_return(<<OUTPUT)
 # local_unbound : local caching forwarding resolver
@@ -72,7 +81,13 @@ OUTPUT
     expect(@provider.rcvar_value).to eq("YES")
   end
 
-  it "should find the right rcvar_name" do
+  it "should find the right rcvar_value when absent" do
+    allow(@provider).to receive(:rcvar).and_return(['# netoptions : Network options setup'])
+
+    expect(@provider.rcvar_value).to be_nil
+  end
+
+  it "should find the right rcvar_name when present" do
     allow(@provider).to receive(:rcvar).and_return(['# ntpd', 'ntpd_enable="YES"'])
 
     expect(@provider.rcvar_name).to eq("ntpd")

@@ -24,7 +24,7 @@ Puppet::Type.type(:service).provide :freebsd, :parent => :init do
     rcvar = execute([initscript, :rcvar], :failonfail => true, :combine => false, :squelch => false)
     rcvar = rcvar.split("\n")
     rcvar.delete_if { |str| str =~ /^#\s*$/ }
-    rcvar[1] = rcvar[1].gsub(/^\$/, '')
+    rcvar[1] = rcvar[1].gsub(/^\$/, '') if rcvar[1]
     rcvar
   end
 
@@ -51,9 +51,7 @@ Puppet::Type.type(:service).provide :freebsd, :parent => :init do
   # Extract rcvar value
   def rcvar_value
     value = rcvar[1]
-    error("No rcvar value found in rcvar") if value.nil?
-    value = value.gsub!(/(.*)(_enable)?="?(\w+)"?/, '\3')
-    error("rcvar value is empty") if value.nil?
+    value = value.gsub!(/(.*)(_enable)?="?(\w+)"?/, '\3') if value
     debug("rcvar value is #{value}")
     value
   end
@@ -109,12 +107,17 @@ Puppet::Type.type(:service).provide :freebsd, :parent => :init do
   end
 
   def enabled?
-    if /YES$/ =~ rcvar_value
+    case rcvar_value
+    when /YES$/
       debug("Is enabled")
-      return :true
+      :true
+    when nil
+      debug("Has no rcvar")
+      nil
+    else
+      debug("Is disabled")
+      :false
     end
-    debug("Is disabled")
-    :false
   end
 
   def enable
