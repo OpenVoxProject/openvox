@@ -182,7 +182,7 @@ describe Puppet::HTTP::Pool do
       end
 
       it "doesn't add a closed connection back to the pool" do
-        http = Net::HTTP.new(site.addr)
+        http = Net::HTTP.new(site.host, site.port)
         http.use_ssl = true
         http.verify_mode = OpenSSL::SSL::VERIFY_PEER
         http.start
@@ -387,7 +387,7 @@ describe Puppet::HTTP::Pool do
     end
 
     it 'allows a connection to be closed multiple times safely' do
-      http = Net::HTTP.new(site.addr)
+      http = Net::HTTP.new(site.host, site.port)
       http.use_ssl = true
       http.verify_mode = OpenSSL::SSL::VERIFY_PEER
       http.start

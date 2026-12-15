@@ -1,13 +1,13 @@
 ---
 layout: default
-built_from_commit: 3d665fe7a4a7dfa794748a310db79025a4d932cc
+built_from_commit: 2734c67bf2bc0232173ab621d220c427888bafcc
 title: OpenVox Man Pages
 canonical: "/openvox/latest/man/overview.html"
 ---
 
 # OpenVox Man Pages
 
-> **NOTE:** This page was generated from the OpenVox source code on 2026-08-01 22:12:56 +0000
+> **NOTE:** This page was generated from the OpenVox source code on 2026-12-02 13:17:05 +0000
 
 
 
@@ -25,7 +25,7 @@ These subcommands form the core of OpenVox's tool set, and every user should und
 - [puppet resource](resource.md)
 
 
-> Note: The `puppet cert` command is available only in Puppet versions prior to 6.0. For 6.0 and later, use the [`puppetserver cert`command](https://docs.openvoxproject.org/openvox/latest/puppet_server_ca_cli.html).
+> Note: The `puppet cert` command is available only in Puppet versions prior to 6.0. For 6.0 and later, use the [`puppetserver cert`command](https://docs.openvoxproject.org/openvox-server/latest/subcommands.html#ca).
 
 Secondary subcommands
 -----

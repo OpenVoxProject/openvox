@@ -16,7 +16,7 @@ module Puppet
 # @example Running a snippet of Puppet Language code
 #   require 'puppet_pal'
 #   result = Puppet::Pal.in_tmp_environment('pal_env', modulepath: ['/tmp/testmodules']) do |pal|
-#     pal.evaluate_script_string('1+2+3')
+#     pal.with_script_compiler { |compiler| compiler.evaluate_string('1+2+3') }
 #   end
 #   # The result is the value 6
 #

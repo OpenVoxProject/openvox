@@ -52,13 +52,13 @@ group(:test) do
   gem "rspec-its", "~> 2.0", require: false
   gem 'rspec-mocks', '< 3.13.3', require: false # breaking change afterwards: https://github.com/rspec/rspec-mocks/pull/1596
   gem 'vcr', '~> 6.1', require: false
-  gem 'webmock', '~> 3.0', require: false
+  gem 'webmock', '~> 4.0', require: false
   gem 'webrick', '~> 1.7', require: false
   gem 'yard', require: false
   # The source gemspec has the generic ruby platform, so declare this explicitly for Windows development and CI.
   gem 'win32ole', '>= 1.8', '< 2.0', require: false, platforms: [:windows]
 
-  gem 'rubocop', '~> 1.92.0', require: false, platforms: [:ruby]
+  gem 'rubocop', '~> 1.93.0', require: false, platforms: [:ruby]
   gem 'rubocop-i18n', '~> 3.0', require: false, platforms: [:ruby]
   gem 'rubocop-performance', '~> 1.0', require: false, platforms: [:ruby]
   gem 'rubocop-rake', '~> 0.6', require: false, platforms: [:ruby]
@@ -85,9 +85,14 @@ end
 
 group(:documentation, optional: true) do
   gem 'gettext-setup', '~> 1.0', require: false, platforms: [:ruby]
+  gem 'pandoc-ruby', require: false, platforms: [:ruby]
+end
+
+# `rake gen_manpages` needs these. They are in the release group as well
+# because `rake release:prepare` regenerates the man pages.
+group(:documentation, :release, optional: true) do
   gem 'ronn-ng', '~> 0.10.1', require: false, platforms: [:ruby]
   gem 'openvox-strings', require: false, platforms: [:ruby]
-  gem 'pandoc-ruby', require: false, platforms: [:ruby]
 end
 
 # exlude the windows platform, faraday doesn't install properly on it

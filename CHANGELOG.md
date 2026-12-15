@@ -2,7 +2,89 @@
 
 All notable changes to this project will be documented in this file.
 
-## [9.1.0](https://github.com/openvoxproject/openvox/tree/9.1.0) (2026-10-12)
+## [9.5.0](https://github.com/openvoxproject/openvox/tree/9.5.0) (2026-11-19)
+
+[Full Changelog](https://github.com/openvoxproject/openvox/compare/9.4.1...9.5.0)
+
+**Security fixes:**
+
+- Promote puppet-runtime 2026.11.19.1 into main [\#805](https://github.com/OpenVoxProject/openvox/pull/805) ([OpenVoxProjectBot](https://github.com/OpenVoxProjectBot))
+
+## [9.4.1](https://github.com/openvoxproject/openvox/tree/9.4.1) (2026-11-18)
+
+[Full Changelog](https://github.com/openvoxproject/openvox/compare/9.4.0...9.4.1)
+
+**Fixed bugs:**
+
+- Promote openfact 6.2.3 into main [\#794](https://github.com/OpenVoxProject/openvox/pull/794) ([OpenVoxProjectBot](https://github.com/OpenVoxProjectBot))
+- Build the gemspec's file list without changing directory [\#793](https://github.com/OpenVoxProject/openvox/pull/793) ([nmburgan](https://github.com/nmburgan))
+- Honor --clear-sources in the gem provider's latest check [\#764](https://github.com/OpenVoxProject/openvox/pull/764) ([miharp](https://github.com/miharp))
+- Fix Puppet::Type.clear\_misses and make type registry / loader lookups thread-safe [\#739](https://github.com/OpenVoxProject/openvox/pull/739) ([vkusnopuknul](https://github.com/vkusnopuknul))
+
+**Merged pull requests:**
+
+- JRuby spec fixes [\#800](https://github.com/OpenVoxProject/openvox/pull/800) ([nmburgan](https://github.com/nmburgan))
+- Promote puppet-runtime 2026.11.17.1 into main [\#796](https://github.com/OpenVoxProject/openvox/pull/796) ([OpenVoxProjectBot](https://github.com/OpenVoxProjectBot))
+- Remove packaging configuration for Fedora 42 [\#776](https://github.com/OpenVoxProject/openvox/pull/776) ([Sharpie](https://github.com/Sharpie))
+- Take the FIPS provider from puppet-runtime [\#715](https://github.com/OpenVoxProject/openvox/pull/715) ([nmburgan](https://github.com/nmburgan))
+
+## [9.4.0](https://github.com/openvoxproject/openvox/tree/9.4.0) (2026-11-13)
+
+[Full Changelog](https://github.com/openvoxproject/openvox/compare/9.3.0...9.4.0)
+
+**Implemented enhancements:**
+
+- Add the PowerShell task shim adapted from pxp-agent [\#780](https://github.com/OpenVoxProject/openvox/pull/780) ([nmburgan](https://github.com/nmburgan))
+- Use shared promote workflow [\#771](https://github.com/OpenVoxProject/openvox/pull/771) ([bastelfreak](https://github.com/bastelfreak))
+- Add openvox-agent builds for Fedora 45 [\#750](https://github.com/OpenVoxProject/openvox/pull/750) ([Sharpie](https://github.com/Sharpie))
+
+**Fixed bugs:**
+
+- Fix OpenBSD package branch handling [\#774](https://github.com/OpenVoxProject/openvox/pull/774) ([buzzdeee](https://github.com/buzzdeee))
+
+**Merged pull requests:**
+
+- Promote puppet-runtime 2026.11.12.1 into main [\#786](https://github.com/OpenVoxProject/openvox/pull/786) ([OpenVoxProjectBot](https://github.com/OpenVoxProjectBot))
+- Update OpenVox 9 Ruby unit test matrix to drop test cells with marginal utility [\#769](https://github.com/OpenVoxProject/openvox/pull/769) ([Sharpie](https://github.com/Sharpie))
+- Remove packaging configuration for Ubuntu 25.04 [\#768](https://github.com/OpenVoxProject/openvox/pull/768) ([Sharpie](https://github.com/Sharpie))
+
+## [9.3.0](https://github.com/openvoxproject/openvox/tree/9.3.0) (2026-11-03)
+
+[Full Changelog](https://github.com/openvoxproject/openvox/compare/9.2.1...9.3.0)
+
+**Security fixes:**
+
+- Read event data hashes with the stringifying converter [\#765](https://github.com/OpenVoxProject/openvox/pull/765) ([nmburgan](https://github.com/nmburgan))
+
+**Closed issues:**
+
+- \[Bug\]: gem provider ignores `--clear-sources` in the `ensure => latest` check, so the resource changes on every run [\#759](https://github.com/OpenVoxProject/openvox/issues/759)
+
+## [9.2.1](https://github.com/openvoxproject/openvox/tree/9.2.1) (2026-10-23)
+
+[Full Changelog](https://github.com/openvoxproject/openvox/compare/9.2.0...9.2.1)
+
+**Security fixes:**
+
+- Promote puppet-runtime 2026.10.23.1 into main [\#746](https://github.com/OpenVoxProject/openvox/pull/746) ([OpenVoxProjectBot](https://github.com/OpenVoxProjectBot))
+
+## [9.2.0](https://github.com/openvoxproject/openvox/tree/9.2.0) (2026-10-22)
+
+[Full Changelog](https://github.com/openvoxproject/openvox/compare/9.1.1...9.2.0)
+
+**Security fixes:**
+
+- Promote puppet-runtime 2026.10.22.1 into main [\#743](https://github.com/OpenVoxProject/openvox/pull/743) ([OpenVoxProjectBot](https://github.com/OpenVoxProjectBot))
+
+## [9.1.1](https://github.com/openvoxproject/openvox/tree/9.1.1) (2026-10-21)
+
+[Full Changelog](https://github.com/openvoxproject/openvox/compare/9.1.0...9.1.1)
+
+**Security fixes:**
+
+- Promote puppet-runtime 2026.10.21.1 into main [\#734](https://github.com/OpenVoxProject/openvox/pull/734) ([OpenVoxProjectBot](https://github.com/OpenVoxProjectBot))
+
+## [9.1.0](https://github.com/openvoxproject/openvox/tree/9.1.0) (2026-10-13)
 
 [Full Changelog](https://github.com/openvoxproject/openvox/compare/9.0.0...9.1.0)
 

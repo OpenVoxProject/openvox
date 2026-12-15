@@ -88,7 +88,7 @@ def config_options(agent)
   ]
 end
 
-step 'test configprint outputs'
+step 'test config print outputs'
 agents.each do |agent|
   on(agent, puppet('config print --section=agent')) do |result|
     config_options(agent).select {|v| !v[:not_puppet_config] }.each do |config_option|

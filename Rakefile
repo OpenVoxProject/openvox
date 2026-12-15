@@ -169,5 +169,7 @@ rescue LoadError
   end
 end
 
+# The man pages are committed and ship in the gem, so they are regenerated
+# here to keep them in step with the help text they are built from.
 desc 'Prepare for a release'
-task 'release:prepare' => [:changelog]
+task 'release:prepare' => [:gen_manpages, :changelog]

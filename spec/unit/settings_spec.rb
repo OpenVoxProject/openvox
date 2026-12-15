@@ -2033,14 +2033,13 @@ describe Puppet::Settings do
     before do
       @settings = Puppet::Settings.new
       #these are the magic default values
-      allow(@settings).to receive(:value).with(:configprint).and_return("")
       allow(@settings).to receive(:value).with(:genconfig).and_return(false)
       allow(@settings).to receive(:value).with(:genmanifest).and_return(false)
       allow(@settings).to receive(:value).with(:environment).and_return(nil)
     end
 
     describe "when checking print_config?" do
-      it "should return false when the :configprint, :genconfig and :genmanifest are not set" do
+      it "should return false when :genconfig and :genmanifest are not set" do
         expect(@settings.print_configs?).to be_falsey
       end
 
