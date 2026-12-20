@@ -68,7 +68,7 @@ Puppet::Type.type(:package).provide :apt, :parent => :dpkg, :source => :dpkg do
   def flush
     # unless we are removing the package mark it if it hasn't already been marked
     if @property_flush
-      unless @property_flush[:mark] || [:purge, :absent].include?(resource[:ensure])
+      unless @property_flush[:mark] || [:purged, :absent].include?(resource[:ensure])
         aptmark('manual', resource[:name])
       end
     end
