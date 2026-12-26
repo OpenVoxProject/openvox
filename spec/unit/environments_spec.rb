@@ -253,7 +253,10 @@ static_catalogs=false
                     :modulepath => [global_path]) do |loader|
           expect(loader.get("env1")).to environment(:env1).
             with_manifest("#{FS.path_string(envdir)}/env1/manifests").
-            with_modulepath(["#{FS.path_string(envdir)}/env1/site","#{FS.path_string(envdir)}/env1/site-modules", "#{FS.path_string(envdir)}/env1/modules", global_path_location]).
+            with_modulepath(["#{FS.path_string(envdir)}/env1/site",
+                              "#{FS.path_string(envdir)}/env1/site-modules",
+                              "#{FS.path_string(envdir)}/env1/modules",
+                              global_path_location]).
             with_config_version(nil).
             with_static_catalogs(true)
         end
@@ -971,7 +974,9 @@ config_version=$vardir/random/scripts
     context '#clear_all' do
       let(:service) { ReplayExpirationService.new }
       let(:envdir) { File.expand_path("envdir") }
-      let(:default_dir) { "#{File.join(envdir, "cached_env", "site")}#{File::PATH_SEPARATOR}#{File.join(envdir, "cached_env", "site-modules")}#{File::PATH_SEPARATOR}#{File.join(envdir, "cached_env", "modules")}" }
+      let(:default_dir) { "#{File.join(envdir, "cached_env", "site")}#{File::PATH_SEPARATOR}"+
+                          "#{File.join(envdir, "cached_env", "site-modules")}#{File::PATH_SEPARATOR}"+
+                          "#{File.join(envdir, "cached_env", "modules")}" }
       let(:expected_dir) { File.join(envdir, "cached_env", "site") }
 
       let(:base_dir) do
