@@ -153,6 +153,17 @@ Version table:
         provider.flush
       end
     end
+
+    context 'when package is purged' do
+      before do
+        resource[:ensure] = :purged
+      end
+
+      it 'does not call aptmark' do
+        expect(described_class).not_to receive(:aptmark)
+        provider.flush
+      end
+    end
   end
 
   describe "when installing" do
