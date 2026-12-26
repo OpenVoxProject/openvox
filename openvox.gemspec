@@ -33,7 +33,7 @@ Gem::Specification.new do |spec|
     locales/**/*
     ext/**/*
     examples/**/*
-  ], base: __dir__).reject { |path| File.directory?(File.join(__dir__, path)) || File.extname(path) == '.gem' }
+  ], base: __dir__).reject { |path| File.directory?(File.join(__dir__, path)) || File.extname(path) == '.gem' || path == 'Gemfile.lock' }
   spec.license = "Apache-2.0"
   spec.homepage = "https://github.com/OpenVoxProject/openvox"
   spec.rdoc_options = ["--title", "OpenVox - Configuration Management", "--main", "README", "--line-numbers"]
