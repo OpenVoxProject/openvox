@@ -5,6 +5,23 @@ describe Puppet::Util::RunMode do
   let(:run_mode) { described_class.new(name, root) }
   let(:root) { @root }
 
+  describe "when root is not given" do
+    let(:run_mode) do
+      klass = Puppet::Util::Platform.windows? ? Puppet::Util::WindowsRunMode : Puppet::Util::UnixRunMode
+      klass.new(name)
+    end
+
+    # RunMode[] caches instances for the life of the process, so the answer
+    # must not be fixed when the instance is built.
+    it "checks for root on every call" do
+      allow(Puppet.features).to receive(:root?).and_return(true)
+      dir_as_root = run_mode.conf_dir
+
+      allow(Puppet.features).to receive(:root?).and_return(false)
+      expect(run_mode.conf_dir).not_to eq(dir_as_root)
+    end
+  end
+
   describe Puppet::Util::UnixRunMode, :unless => Puppet::Util::Platform.windows? do
     describe "#conf_dir" do
       it "has confdir /etc/puppetlabs/puppet when run as root" do

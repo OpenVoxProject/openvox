@@ -7,7 +7,7 @@ module Puppet
     class RunMode
       def initialize(name, root = nil, expand = true)
         @name = name.to_sym
-        @root = root.nil? ? Puppet.features.root? : root
+        @root = root
         @expand = expand
       end
 
@@ -57,7 +57,10 @@ module Puppet
       # @todo this code duplicates {Puppet::Settings#which\_configuration\_file}
       #   as described in {https://projects.puppetlabs.com/issues/16637 #16637}
       def which_dir(system, user)
-        value = @root ? system : user
+        # Unless root was given explicitly, ask each time. Instances are cached
+        # in RunMode[], so an answer taken at construction would never change.
+        root = @root.nil? ? Puppet.features.root? : @root
+        value = root ? system : user
         @expand ? File.expand_path(value) : value
       end
     end
