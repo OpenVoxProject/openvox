@@ -37,9 +37,10 @@ Puppet::Type.type(:package).provide :dnf, :parent => :yum do
 
   defaultfor 'os.name' => :fedora
   notdefaultfor 'os.name' => :fedora, 'os.release.major' => (19..21).to_a
+  # Must precede the os.family rule to outrank yum
+  defaultfor 'os.name' => :amazon, 'os.release.major' => %w[2023 2027]
   defaultfor 'os.family' => :redhat
   notdefaultfor 'os.family' => :redhat, 'os.release.major' => (4..7).to_a
-  defaultfor 'os.name' => :amazon, 'os.release.major' => %w[2023 2027]
 
   def self.update_command
     # In DNF, update is deprecated for upgrade

@@ -56,7 +56,7 @@ describe 'Puppet::Type::Service::Provider::Systemd',
     end
   end
 
-  [2, 2023].each do |ver|
+  [2, 2023, 2027].each do |ver|
     it "should be the default provider on Amazon Linux #{ver}" do
       allow(Facter).to receive(:value).with('os.family').and_return(:redhat)
       allow(Facter).to receive(:value).with('os.name').and_return(:amazon)
