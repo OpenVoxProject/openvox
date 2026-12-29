@@ -50,6 +50,14 @@ describe Puppet::Type.type(:package).provider(:dnf) do
         allow(Facter).to receive(:value).with('os.release.major').and_return(ver)
         expect(described_class).to be_default
       end
+
+      it "should have a more specific rule than yum on Amazon Linux #{ver}" do
+        allow(Facter).to receive(:value).with('os.family').and_return(:redhat)
+        allow(Facter).to receive(:value).with('os.name').and_return(:amazon)
+        allow(Facter).to receive(:value).with('os.release.major').and_return(ver)
+        yum = Puppet::Type.type(:package).provider(:yum)
+        expect(described_class.default_match.length).to be > yum.default_match.length
+      end
     end
   end
 
