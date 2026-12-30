@@ -131,6 +131,29 @@ describe Puppet::Util::Autoload do
       expect(@autoload.load("foo", env)).to eq(false)
     end
 
+    ["../foo", "../../foo", "bar/../../foo", "foo/.."].each do |name|
+      it "should not load a file for the name '#{name}'" do
+        allow(Puppet::FileSystem).to receive(:exist?).and_return(true)
+        expect(Kernel).not_to receive(:load)
+
+        expect(@autoload.load(name, env)).to eq(false)
+      end
+    end
+
+    it "should not load a file for a symbol that refers to a parent directory" do
+      allow(Puppet::FileSystem).to receive(:exist?).and_return(true)
+      expect(Kernel).not_to receive(:load)
+
+      expect(@autoload.load(:"../foo", env)).to eq(false)
+    end
+
+    it "should load a file with consecutive dots in its name" do
+      allow(Puppet::FileSystem).to receive(:exist?).and_return(true)
+      expect(Kernel).to receive(:load).with(make_absolute("/a/tmp/..foo..bar.rb"), any_args)
+
+      expect(@autoload.load("..foo..bar", env)).to eq(true)
+    end
+
     it "should register loaded files with the autoloader" do
       allow(Puppet::FileSystem).to receive(:exist?).and_return(true)
       allow(Kernel).to receive(:load)

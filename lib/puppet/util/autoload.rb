@@ -108,9 +108,13 @@ class Puppet::Util::Autoload
     end
 
     # Get the correct file to load for a given path
-    # returns nil if no file is found
+    # returns nil if no file is found, or if the path refers to a parent
+    # directory. Names can come from the command line or from data, and such a
+    # name would load a file from outside of the search directories.
     # @api private
     def get_file(name, env)
+      return nil if Pathname.new(name).each_filename.include?('..')
+
       name += '.rb' unless name =~ /\.rb$/
       path = search_directories(env).find { |dir| Puppet::FileSystem.exist?(File.join(dir, name)) }
       path and File.join(path, name)
