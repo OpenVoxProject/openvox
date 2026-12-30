@@ -43,6 +43,33 @@ describe "puppet resource", unless: Puppet::Util::Platform.jruby? do
     end
   end
 
+  context 'when a name refers to a file outside of the load path' do
+    let(:marker) { tmpfile('marker') }
+    let(:file) { tmpfile('outside') }
+    let(:name) { "#{'../' * 40}#{file.sub(/\A[a-z]:/i, '').delete_prefix('/')}" }
+
+    before { File.write("#{file}.rb", "File.write('#{marker}', '')") }
+
+    it 'does not load it as a type' do
+      resource.command_line.args = [name]
+
+      expect {
+        resource.run
+      }.to exit_with(1)
+       .and output(/Error: Could not run: Could not find type/).to_stderr
+      expect(File).not_to exist(marker)
+    end
+
+    it 'does not load it as a provider' do
+      resource.command_line.args = ['user', 'root', "provider=#{name}"]
+
+      expect {
+        resource.run
+      }.to exit_with(1)
+       .and output(/Invalid user provider/).to_stderr
+      expect(File).not_to exist(marker)
+    end
+  end
 
   context 'when handling file and tidy types' do
     let!(:dir) { dir_containing('testdir', 'testfile' => 'contents') }
