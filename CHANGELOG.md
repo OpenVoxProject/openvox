@@ -2,6 +2,43 @@
 
 All notable changes to this project will be documented in this file.
 
+## [8.35.0](https://github.com/openvoxproject/openvox/tree/8.35.0) (2026-12-31)
+
+[Full Changelog](https://github.com/openvoxproject/openvox/compare/8.34.0...8.35.0)
+
+**Fixed bugs:**
+
+- \[Backport 8.x\] Fix `puppet resource service` on FreeBSD [\#861](https://github.com/OpenVoxProject/openvox/pull/861) ([OpenVoxProjectBot](https://github.com/OpenVoxProjectBot))
+- \[Backport 8.x\] Recognize aarch64, ppc64le and riscv64 as RPM architectures [\#856](https://github.com/OpenVoxProject/openvox/pull/856) ([OpenVoxProjectBot](https://github.com/OpenVoxProjectBot))
+
+**Security fixes:**
+
+- \[Backport 8.x\] Refuse autoload names with a parent directory [\#878](https://github.com/OpenVoxProject/openvox/pull/878) ([OpenVoxProjectBot](https://github.com/OpenVoxProjectBot))
+
+**Closed issues:**
+
+- \[Bug\]: yum and dnf package providers mishandle the architecture on aarch64, ppc64le and s390x [\#853](https://github.com/OpenVoxProject/openvox/issues/853)
+- Spec teardown stubs Dir.entries after every example, which makes the JRuby spec job slow [\#844](https://github.com/OpenVoxProject/openvox/issues/844)
+- exec node terminus description links to the wrong docs page [\#843](https://github.com/OpenVoxProject/openvox/issues/843)
+- Spec teardown rebuilds $LOAD\_PATH after every example, which makes the Windows spec jobs slow [\#841](https://github.com/OpenVoxProject/openvox/issues/841)
+- Regenerate the man pages when preparing a release [\#832](https://github.com/OpenVoxProject/openvox/issues/832)
+- `puppet config print --section server` ignores `[server]` for environment\_timeout, static\_catalogs and rich\_data [\#710](https://github.com/OpenVoxProject/openvox/issues/710)
+- Broken docs.openvoxproject.org links throughout the repo [\#608](https://github.com/OpenVoxProject/openvox/issues/608)
+- Broken link to HTTP API Index [\#600](https://github.com/OpenVoxProject/openvox/issues/600)
+
+**Merged pull requests:**
+
+- Promote openfact 5.7.5 into 8.x [\#874](https://github.com/OpenVoxProject/openvox/pull/874) ([OpenVoxProjectBot](https://github.com/OpenVoxProjectBot))
+- Promote puppet-runtime 2026.12.21.1 into 8.x [\#866](https://github.com/OpenVoxProject/openvox/pull/866) ([OpenVoxProjectBot](https://github.com/OpenVoxProjectBot))
+- Fix apt-mark manual call for purged packages [\#865](https://github.com/OpenVoxProject/openvox/pull/865) ([alaunay](https://github.com/alaunay))
+- Promote puppet-runtime 2026.12.11.1 into 8.x [\#859](https://github.com/OpenVoxProject/openvox/pull/859) ([OpenVoxProjectBot](https://github.com/OpenVoxProjectBot))
+- \[Backport 8.x\] fix: replace 'Puppet Master' wording in macOS postinstall message [\#855](https://github.com/OpenVoxProject/openvox/pull/855) ([OpenVoxProjectBot](https://github.com/OpenVoxProjectBot))
+- Update JRuby 9.4 test cells to 9.4.z [\#850](https://github.com/OpenVoxProject/openvox/pull/850) ([Sharpie](https://github.com/Sharpie))
+- Regenerate the man pages that are out of date on 8.x [\#834](https://github.com/OpenVoxProject/openvox/pull/834) ([miharp](https://github.com/miharp))
+- \[Backport 8.x\] build\(deps-dev\): update webmock requirement from ~\> 3.0 to ~\> 4.0 [\#833](https://github.com/OpenVoxProject/openvox/pull/833) ([OpenVoxProjectBot](https://github.com/OpenVoxProjectBot))
+- Promote puppet-runtime 2026.12.01.1 into 8.x [\#823](https://github.com/OpenVoxProject/openvox/pull/823) ([OpenVoxProjectBot](https://github.com/OpenVoxProjectBot))
+- \[Backport 8.x\] Fix pool\_spec failures with addressable 2.10.0 [\#819](https://github.com/OpenVoxProject/openvox/pull/819) ([OpenVoxProjectBot](https://github.com/OpenVoxProjectBot))
+
 ## [8.34.0](https://github.com/openvoxproject/openvox/tree/8.34.0) (2026-11-19)
 
 [Full Changelog](https://github.com/openvoxproject/openvox/compare/8.33.1...8.34.0)
@@ -341,7 +378,7 @@ All notable changes to this project will be documented in this file.
 **Implemented enhancements:**
 
 - Loosen some gem dependencies for new versions and update minitar usage [\#242](https://github.com/OpenVoxProject/openvox/pull/242) ([nmburgan](https://github.com/nmburgan))
-- Create execution\_wrapper.bat to allow Choria to work with Windows [\#222](https://github.com/OpenVoxProject/openvox/pull/222) ([magarvo](https://github.com/magarvo))
+- Create execution\_wrapper.bat to allow Choria to work with Windows [\#222](https://github.com/OpenVoxProject/openvox/pull/222) ([cmcgarvey1](https://github.com/cmcgarvey1))
 - feat: add opkg package management support for TurrisOS [\#221](https://github.com/OpenVoxProject/openvox/pull/221) ([VILJkid](https://github.com/VILJkid))
 - Add jruby-9.4.14.0 to CI matrix [\#210](https://github.com/OpenVoxProject/openvox/pull/210) ([bastelfreak](https://github.com/bastelfreak))
 
