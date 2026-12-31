@@ -2,6 +2,60 @@
 
 All notable changes to this project will be documented in this file.
 
+## [9.6.0](https://github.com/openvoxproject/openvox/tree/9.6.0) (2026-12-31)
+
+[Full Changelog](https://github.com/openvoxproject/openvox/compare/9.5.0...9.6.0)
+
+**Implemented enhancements:**
+
+- Switch pacman provider to use os.family [\#838](https://github.com/OpenVoxProject/openvox/pull/838) ([binford2k](https://github.com/binford2k))
+- Support Amazon Linux 2027 in the dnf providers [\#749](https://github.com/OpenVoxProject/openvox/pull/749) ([vchepkov](https://github.com/vchepkov))
+
+**Fixed bugs:**
+
+- Make the Amazon Linux provider rules effective [\#872](https://github.com/OpenVoxProject/openvox/pull/872) ([vchepkov](https://github.com/vchepkov))
+- Check for root on each call in RunMode [\#870](https://github.com/OpenVoxProject/openvox/pull/870) ([miharp](https://github.com/miharp))
+- Fix `puppet resource service` on FreeBSD [\#860](https://github.com/OpenVoxProject/openvox/pull/860) ([smortex](https://github.com/smortex))
+- Recognize aarch64, ppc64le and riscv64 as RPM architectures [\#854](https://github.com/OpenVoxProject/openvox/pull/854) ([miharp](https://github.com/miharp))
+- Fix `package` on Fedora 44 by ignoring unexpected `Upgrades` DNF5 header [\#681](https://github.com/OpenVoxProject/openvox/pull/681) ([nsballmann](https://github.com/nsballmann))
+
+**Security fixes:**
+
+- Refuse autoload names with a parent directory [\#877](https://github.com/OpenVoxProject/openvox/pull/877) ([Sharpie](https://github.com/Sharpie))
+
+**Closed issues:**
+
+- \[Bug\]: yum and dnf package providers mishandle the architecture on aarch64, ppc64le and s390x [\#853](https://github.com/OpenVoxProject/openvox/issues/853)
+- Spec teardown stubs Dir.entries after every example, which makes the JRuby spec job slow [\#844](https://github.com/OpenVoxProject/openvox/issues/844)
+- exec node terminus description links to the wrong docs page [\#843](https://github.com/OpenVoxProject/openvox/issues/843)
+- Spec teardown rebuilds $LOAD\_PATH after every example, which makes the Windows spec jobs slow [\#841](https://github.com/OpenVoxProject/openvox/issues/841)
+- Regenerate the man pages when preparing a release [\#832](https://github.com/OpenVoxProject/openvox/issues/832)
+- `puppet config print --section server` ignores `[server]` for environment\_timeout, static\_catalogs and rich\_data [\#710](https://github.com/OpenVoxProject/openvox/issues/710)
+- Broken docs.openvoxproject.org links throughout the repo [\#608](https://github.com/OpenVoxProject/openvox/issues/608)
+- Broken link to HTTP API Index [\#600](https://github.com/OpenVoxProject/openvox/issues/600)
+
+**Merged pull requests:**
+
+- Promote openfact 6.3.0 into main [\#875](https://github.com/OpenVoxProject/openvox/pull/875) ([OpenVoxProjectBot](https://github.com/OpenVoxProjectBot))
+- Exclude Gemfile.lock from the gem [\#869](https://github.com/OpenVoxProject/openvox/pull/869) ([msuozzo](https://github.com/msuozzo))
+- Promote puppet-runtime 2026.12.21.1 into main [\#867](https://github.com/OpenVoxProject/openvox/pull/867) ([OpenVoxProjectBot](https://github.com/OpenVoxProjectBot))
+- Fix apt-mark manual call for purged packages [\#864](https://github.com/OpenVoxProject/openvox/pull/864) ([alaunay](https://github.com/alaunay))
+- Promote puppet-runtime 2026.12.11.1 into main [\#858](https://github.com/OpenVoxProject/openvox/pull/858) ([OpenVoxProjectBot](https://github.com/OpenVoxProjectBot))
+- Point the ENC links at the external nodes page [\#848](https://github.com/OpenVoxProject/openvox/pull/848) ([miharp](https://github.com/miharp))
+- Regenerate the man page, references and puppet.pot that carry stale docs links [\#831](https://github.com/OpenVoxProject/openvox/pull/831) ([miharp](https://github.com/miharp))
+- fix: replace 'Puppet Master' wording in macOS postinstall message [\#826](https://github.com/OpenVoxProject/openvox/pull/826) ([silug](https://github.com/silug))
+- docs: fix PAL example that used removed evaluate\_script\_string [\#825](https://github.com/OpenVoxProject/openvox/pull/825) ([silug](https://github.com/silug))
+- docs: drop stale --configprint references [\#824](https://github.com/OpenVoxProject/openvox/pull/824) ([silug](https://github.com/silug))
+- Promote puppet-runtime 2026.12.01.1 into main [\#822](https://github.com/OpenVoxProject/openvox/pull/822) ([OpenVoxProjectBot](https://github.com/OpenVoxProjectBot))
+- Unblock fips server tests [\#811](https://github.com/OpenVoxProject/openvox/pull/811) ([nmburgan](https://github.com/nmburgan))
+- Fix remaining puppet.com and broken docs links [\#810](https://github.com/OpenVoxProject/openvox/pull/810) ([miharp](https://github.com/miharp))
+- Resolve environment.conf-overridable settings in the requested section [\#717](https://github.com/OpenVoxProject/openvox/pull/717) ([miharp](https://github.com/miharp))
+- Fix failing specs when test host uses base service provider [\#649](https://github.com/OpenVoxProject/openvox/pull/649) ([jcharaoui](https://github.com/jcharaoui))
+- Fix user provider specs [\#604](https://github.com/OpenVoxProject/openvox/pull/604) ([jcharaoui](https://github.com/jcharaoui))
+- remove SHA1 fallback from CertificateSigner [\#381](https://github.com/OpenVoxProject/openvox/pull/381) ([silug](https://github.com/silug))
+- Generate the reference from the runmode [\#292](https://github.com/OpenVoxProject/openvox/pull/292) ([ekohl](https://github.com/ekohl))
+- cleaner local facts filter [\#250](https://github.com/OpenVoxProject/openvox/pull/250) ([binford2k](https://github.com/binford2k))
+
 ## [9.5.0](https://github.com/openvoxproject/openvox/tree/9.5.0) (2026-11-19)
 
 [Full Changelog](https://github.com/openvoxproject/openvox/compare/9.4.1...9.5.0)
