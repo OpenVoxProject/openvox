@@ -225,7 +225,7 @@ Code to parse directly\. This is essentially only used by \fBpuppet\fR, and shou
 .SS "codedir"
 The main OpenVox code directory\. The default for this setting is calculated based on the user\. If the process is running as root or the user that OpenVox is supposed to run as, it defaults to a system directory, but if it's running as any other user, it defaults to being in the user's home directory\.
 .IP "\(bu" 4
-\fIDefault\fR: \fBUnix/Linux: /etc/puppetlabs/code \-\- Windows: C:\eProgramData\ePuppetLabs\ecode \-\- Non\-root user: ~/\.puppetlabs/etc/code\fR
+\fIDefault\fR: \fBUnix/Linux: /etc/puppetlabs/code \-\- Windows: C:\eProgramData/PuppetLabs/code \-\- Non\-root user: ~/\.puppetlabs/etc/code\fR
 .IP "" 0
 .SS "color"
 Whether to use colors when logging to the console\. Valid values are \fBansi\fR (equivalent to \fBtrue\fR), \fBhtml\fR, and \fBfalse\fR, which produces no color\.
@@ -235,7 +235,7 @@ Whether to use colors when logging to the console\. Valid values are \fBansi\fR 
 .SS "confdir"
 The main OpenVox configuration directory\. The default for this setting is calculated based on the user\. If the process is running as root or the user that OpenVox is supposed to run as, it defaults to a system directory, but if it's running as any other user, it defaults to being in the user's home directory\.
 .IP "\(bu" 4
-\fIDefault\fR: \fBUnix/Linux: /etc/puppetlabs/puppet \-\- Windows: C:\eProgramData\ePuppetLabs\epuppet\eetc \-\- Non\-root user: ~/\.puppetlabs/etc/puppet\fR
+\fIDefault\fR: \fBUnix/Linux: /etc/puppetlabs/puppet \-\- Windows: C:\eProgramData/PuppetLabs/puppet/etc \-\- Non\-root user: ~/\.puppetlabs/etc/puppet\fR
 .IP "" 0
 .SS "config"
 The configuration file for the current OpenVox application\.
@@ -749,7 +749,7 @@ Where to send log messages\. Choose between 'syslog' (the POSIX syslog service),
 .SS "logdir"
 The directory in which to store log files
 .IP "\(bu" 4
-\fIDefault\fR: \fBUnix/Linux: /var/log/puppetlabs/puppet \-\- Windows: C:\eProgramData\ePuppetLabs\epuppet\evar\elog \-\- Non\-root user: ~/\.puppetlabs/var/log\fR
+\fIDefault\fR: \fBUnix/Linux: /var/log/puppetlabs/puppet \-\- Windows: C:\eProgramData/PuppetLabs/puppet/var/log \-\- Non\-root user: ~/\.puppetlabs/var/log\fR
 .IP "" 0
 .SS "manage_internal_file_permissions"
 Whether OpenVox should manage the owner, group, and mode of files it uses internally\. \fBNote\fR: For Windows agents, the default is \fBfalse\fR\.
@@ -986,7 +986,7 @@ Whether to enable experimental performance profiling
 .SS "publicdir"
 Where OpenVox stores public files\.
 .IP "\(bu" 4
-\fIDefault\fR: \fBUnix/Linux: /opt/puppetlabs/puppet/public \-\- Windows: C:\eProgramData\ePuppetLabs\epuppet\epublic \-\- Non\-root user: ~/\.puppetlabs/opt/puppet/public\fR
+\fIDefault\fR: \fBUnix/Linux: /opt/puppetlabs/puppet/public \-\- Windows: C:\eProgramData/PuppetLabs/puppet/public \-\- Non\-root user: ~/\.puppetlabs/opt/puppet/public\fR
 .IP "" 0
 .SS "publickeydir"
 The public key directory\.
@@ -1083,7 +1083,7 @@ The YAML file containing indirector route configuration\.
 .SS "rundir"
 Where OpenVox PID files are kept\.
 .IP "\(bu" 4
-\fIDefault\fR: \fBUnix/Linux: /var/run/puppetlabs \-\- Windows: C:\eProgramData\ePuppetLabs\epuppet\evar\erun \-\- Non\-root user: ~/\.puppetlabs/var/run\fR
+\fIDefault\fR: \fBUnix/Linux: /var/run/puppetlabs \-\- Windows: C:\eProgramData/PuppetLabs/puppet/var/run \-\- Non\-root user: ~/\.puppetlabs/var/run\fR
 .IP "" 0
 .SS "runinterval"
 How often puppet agent applies the catalog\. Note that a runinterval of 0 means "run continuously" rather than "never run\." This setting can be a time interval in seconds (30 or 30s), minutes (30m), hours (6h), days (2d), or years (5y)\.
@@ -1342,7 +1342,7 @@ The user OpenVox Server will run as\. Used to ensure the agent side processes (a
 .SS "vardir"
 Where OpenVox stores dynamic and growing data\. The default for this setting is calculated specially, like \fBconfdir\fR_\.
 .IP "\(bu" 4
-\fIDefault\fR: \fBUnix/Linux: /opt/puppetlabs/puppet/cache \-\- Windows: C:\eProgramData\ePuppetLabs\epuppet\ecache \-\- Non\-root user: ~/\.puppetlabs/opt/puppet/cache\fR
+\fIDefault\fR: \fBUnix/Linux: /opt/puppetlabs/puppet/cache \-\- Windows: C:\eProgramData/PuppetLabs/puppet/cache \-\- Non\-root user: ~/\.puppetlabs/opt/puppet/cache\fR
 .IP "" 0
 .SS "vendormoduledir"
 The directory containing \fBvendored\fR modules\. These modules will be used by \fIall\fR environments like those in the \fBbasemodulepath\fR\. The only difference is that modules in the \fBbasemodulepath\fR are pluginsynced, while vendored modules are not
